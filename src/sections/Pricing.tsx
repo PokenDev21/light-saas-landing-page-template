@@ -1,3 +1,5 @@
+import CheckIcon from "@/assets/check.svg";
+
 const pricingTiers = [
   {
     title: "Free",
@@ -51,5 +53,50 @@ const pricingTiers = [
 ];
 
 export const Pricing = () => {
-  return null;
+  return (
+    <section className="py-24">
+      <div className="container">
+        <h2 className="section-title">Pricing</h2>
+        <p className="section-desc mt-5">
+          Free forever. Upgrade for unlimited tasks, better security and
+          exlusive features
+        </p>
+        <div>
+          {pricingTiers.map(
+            ({
+              title,
+              monthlyPrice,
+              buttonText,
+              popular,
+              inverse,
+              features,
+            }) => (
+              <div className="p-10 rounded-3xl border border-[#F1F1F1] shadow-[0_7px_14px_#EAEAEA]">
+                <h3 className="text-lg font-bold text-black/50">{title}</h3>
+                <div className="flex items-baseline gap-1 mt-[5px]">
+                  <span className="text-4xl font-bold tracking-tighter leading-none">
+                    ${monthlyPrice}
+                  </span>
+                  <span className="tracking-tight font-bold text-black/50">
+                    /month
+                  </span>
+                </div>
+                <button className="btn btn-primary w-full mt-[30px]">
+                  {buttonText}
+                </button>
+                <ul className="flex flex-col gap-5 mt-8">
+                  {features.map((feature) => (
+                    <li className="text-sm flex gap-4">
+                      <CheckIcon className="h-6 w-6" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
+        </div>
+      </div>
+    </section>
+  );
 };
